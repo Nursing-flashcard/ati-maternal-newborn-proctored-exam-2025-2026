@@ -1,0 +1,2229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATI Maternal Newborn Proctored Exam 2025-2026</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #8e2de2, #4a00e0);
+            min-height: 100vh;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            height: 95vh;
+            max-height: 95vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4a00e0, #8e2de2);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><path d="M30,30 Q50,10 70,30 T90,50 T70,70 T50,90 T30,70 T10,50 T30,30 Z" fill="white"/></svg>');
+        }
+        
+        .header h1 {
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
+            margin-bottom: 8px;
+            position: relative;
+        }
+        
+        .header .subtitle {
+            font-size: clamp(0.8rem, 2.5vw, 1rem);
+            opacity: 0.9;
+            position: relative;
+        }
+        
+        .progress {
+            background: #3c1a7a;
+            height: 8px;
+            width: 100%;
+            flex-shrink: 0;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #8e2de2, #4a00e0);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .flashcard {
+            padding: clamp(10px, 3vw, 20px);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #f8f9fa;
+            overflow-y: auto;
+        }
+        
+        .question-container {
+            display: flex;
+            gap: clamp(10px, 2vw, 15px);
+            align-items: flex-start;
+            margin-bottom: clamp(10px, 2vw, 15px);
+        }
+        
+        .question-icon {
+            background: #8e2de2;
+            color: white;
+            width: clamp(35px, 8vw, 50px);
+            height: clamp(35px, 8vw, 50px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            font-weight: bold;
+            flex-shrink: 0;
+            box-shadow: 0 4px 8px rgba(142, 45, 226, 0.3);
+        }
+        
+        .question {
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            line-height: 1.6;
+            color: #2c3e50;
+            flex-grow: 1;
+            font-weight: 500;
+        }
+        
+        .image-container {
+            margin: clamp(8px, 2vw, 15px) 0;
+            text-align: center;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            max-height: clamp(120px, 20vh, 180px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ecf0f1;
+        }
+        
+        .concept-image {
+            max-width: 100%;
+            max-height: clamp(110px, 18vh, 160px);
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        
+        .hint-container {
+            margin: clamp(8px, 2vw, 15px) 0;
+            text-align: center;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(6px, 1.5vw, 10px);
+            margin-bottom: clamp(10px, 2vw, 20px);
+            flex: 1;
+        }
+        
+        .option {
+            padding: clamp(10px, 2vw, 14px) clamp(12px, 2.5vw, 18px);
+            border: 2px solid #bdc3c7;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            display: flex;
+            align-items: center;
+            gap: clamp(8px, 1.5vw, 10px);
+            font-size: clamp(0.85rem, 2vw, 1rem);
+        }
+        
+        .option:hover {
+            background: #e9ecef;
+            border-color: #95a5a6;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .option-letter {
+            background: #ecf0f1;
+            color: #2c3e50;
+            width: clamp(24px, 5vw, 28px);
+            height: clamp(24px, 5vw, 28px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            font-size: clamp(0.75rem, 1.8vw, 0.9rem);
+        }
+        
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        
+        .option.correct .option-letter {
+            background: #28a745;
+            color: white;
+        }
+        
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        
+        .option.incorrect .option-letter {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .feedback {
+            padding: clamp(12px, 2.5vw, 16px);
+            border-radius: 12px;
+            margin-bottom: clamp(10px, 2vw, 16px);
+            display: none;
+            align-items: center;
+            gap: clamp(8px, 1.5vw, 12px);
+            font-weight: 500;
+            font-size: clamp(0.85rem, 2vw, 1rem);
+        }
+        
+        .feedback.correct {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+            display: flex;
+        }
+        
+        .feedback.incorrect {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+            color: #721c24;
+            display: flex;
+        }
+        
+        .feedback-icon {
+            font-size: clamp(1.2rem, 3vw, 1.4rem);
+            flex-shrink: 0;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: clamp(12px, 2.5vw, 16px) clamp(16px, 3vw, 24px);
+            background: #ecf0f1;
+            border-top: 1px solid #bdc3c7;
+            flex-shrink: 0;
+        }
+        
+        .counter {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: clamp(0.85rem, 2vw, 1rem);
+        }
+        
+        .btn {
+            padding: clamp(10px, 2vw, 12px) clamp(15px, 2.5vw, 20px);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: clamp(6px, 1vw, 8px);
+            font-size: clamp(0.8rem, 1.8vw, 0.9rem);
+            white-space: nowrap;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #8e2de2, #4a00e0);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(142, 45, 226, 0.3);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(149, 165, 166, 0.3);
+        }
+        
+        .btn-hint {
+            background: linear-gradient(135deg, #ffc107, #ff9800);
+            color: white;
+            padding: clamp(8px, 1.5vw, 10px) clamp(12px, 2vw, 16px);
+            font-size: clamp(0.75rem, 1.6vw, 0.85rem);
+        }
+        
+        .btn-hint:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(255, 193, 7, 0.3);
+        }
+        
+        .btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .rationale {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border: 2px solid #ffd43b;
+            border-radius: 12px;
+            padding: clamp(12px, 2.5vw, 16px);
+            margin-top: clamp(8px, 1.5vw, 12px);
+            display: none;
+        }
+        
+        .rationale.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+        
+        .rationale h4 {
+            color: #856404;
+            margin-bottom: clamp(6px, 1.2vw, 10px);
+            display: flex;
+            align-items: center;
+            gap: clamp(6px, 1.2vw, 8px);
+            font-size: clamp(0.9rem, 2.2vw, 1.1rem);
+        }
+        
+        .rationale p {
+            color: #856404;
+            line-height: 1.6;
+            font-size: clamp(0.8rem, 1.8vw, 0.95rem);
+        }
+        
+        .hint {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border: 2px dashed #2196f3;
+            border-radius: 12px;
+            padding: clamp(12px, 2.5vw, 16px);
+            margin-top: clamp(6px, 1.2vw, 10px);
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+        
+        .hint.show {
+            display: block;
+        }
+        
+        .hint h4 {
+            color: #1565c0;
+            margin-bottom: clamp(6px, 1.2vw, 8px);
+            display: flex;
+            align-items: center;
+            gap: clamp(5px, 1vw, 6px);
+            font-size: clamp(0.85rem, 2vw, 1rem);
+        }
+        
+        .hint p {
+            color: #1565c0;
+            line-height: 1.5;
+            font-size: clamp(0.75rem, 1.6vw, 0.9rem);
+            font-style: italic;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stats {
+            display: flex;
+            gap: clamp(8px, 1.5vw, 15px);
+            justify-content: center;
+            margin-top: clamp(4px, 1vw, 10px);
+            flex-wrap: wrap;
+        }
+        
+        .stat {
+            background: rgba(255,255,255,0.2);
+            padding: clamp(5px, 1vw, 6px) clamp(8px, 1.8vw, 12px);
+            border-radius: 20px;
+            font-size: clamp(0.7rem, 1.6vw, 0.85rem);
+            white-space: nowrap;
+        }
+        
+        /* Cancel selection button */
+        .cancel-selection {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+            margin: 0 auto clamp(10px, 2vw, 15px) auto;
+            display: none;
+        }
+        
+        .cancel-selection:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(255, 107, 107, 0.3);
+        }
+        
+        .cancel-selection.show {
+            display: flex;
+        }
+        
+        /* Mobile-specific adjustments */
+        @media (max-width: 768px) {
+            body {
+                padding: 5px;
+            }
+            
+            .container {
+                height: 100vh;
+                max-height: 100vh;
+                border-radius: 15px;
+            }
+            
+            .question-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 8px;
+            }
+            
+            .question-icon {
+                align-self: center;
+            }
+            
+            .navigation {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            
+            .btn {
+                padding: 10px 16px;
+                flex: 1;
+                justify-content: center;
+                min-width: 120px;
+            }
+            
+            .counter {
+                order: -1;
+                width: 100%;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .flashcard {
+                padding: 8px;
+            }
+            
+            .navigation {
+                padding: 10px 12px;
+            }
+            
+            .btn {
+                padding: 8px 12px;
+                font-size: 0.8rem;
+                min-width: 100px;
+            }
+            
+            .options {
+                gap: 5px;
+            }
+            
+            .option {
+                padding: 8px 10px;
+            }
+        }
+        
+        /* Very small screens */
+        @media (max-width: 320px) {
+            .header h1 {
+                font-size: 1.1rem;
+            }
+            
+            .header .subtitle {
+                font-size: 0.75rem;
+            }
+            
+            .btn {
+                padding: 6px 10px;
+                font-size: 0.75rem;
+                min-width: 80px;
+            }
+        }
+        
+        /* Large screens optimization */
+        @media (min-width: 1400px) {
+            .container {
+                max-height: 1000px;
+            }
+            
+            .flashcard {
+                padding: 25px;
+            }
+        }
+        
+        /* Tall screens */
+        @media (min-height: 1000px) {
+            .flashcard {
+                padding: 25px;
+            }
+            
+            .question {
+                font-size: 1.2rem;
+            }
+            
+            .option {
+                font-size: 1.1rem;
+            }
+        }
+        
+        /* Short screens */
+        @media (max-height: 600px) {
+            .header {
+                padding: 10px;
+            }
+            
+            .flashcard {
+                padding: 8px;
+            }
+            
+            .question-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+            
+            .question {
+                font-size: 0.9rem;
+            }
+            
+            .image-container {
+                max-height: 100px;
+            }
+            
+            .concept-image {
+                max-height: 90px;
+            }
+            
+            .options {
+                gap: 5px;
+            }
+            
+            .option {
+                padding: 6px 8px;
+                font-size: 0.8rem;
+            }
+            
+            .option-letter {
+                width: 20px;
+                height: 20px;
+                font-size: 0.7rem;
+            }
+            
+            .navigation {
+                padding: 8px 10px;
+            }
+            
+            .btn {
+                padding: 6px 10px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>👶 ATI Maternal Newborn Proctored Exam</h1>
+            <div class="subtitle">2025-2026 - 101 Questions</div>
+            <div class="stats">
+                <div class="stat">🎯 101 Questions</div>
+                <div class="stat">💡 Hint Feature</div>
+                <div class="stat">📖 Visual Learning</div>
+                <div class="stat">↩️ Cancel Wrong Answers</div>
+            </div>
+        </div>
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <div class="flashcard">
+            <div class="question-container">
+                <div class="question-icon">?</div>
+                <div class="question" id="question"></div>
+            </div>
+            <div class="image-container" id="imageContainer">
+                <img class="concept-image" id="conceptImage" alt="Educational illustration">
+            </div>
+            
+            <div class="hint-container">
+                <button class="btn btn-hint" id="hintBtn" onclick="showHint()">
+                    💡 Show Hint
+                </button>
+                <div class="hint" id="hint">
+                    <h4>💡 Study Tip:</h4>
+                    <p id="hintText"></p>
+                </div>
+            </div>
+            
+            <div class="options" id="options"></div>
+            
+            <!-- Cancel Selection Button - Only shows for wrong answers -->
+            <button class="btn cancel-selection" id="cancelBtn" onclick="cancelSelection()">
+                ↩️ Cancel Selection
+            </button>
+            
+            <div class="feedback" id="feedback">
+                <div class="feedback-icon" id="feedbackIcon"></div>
+                <div id="feedbackText"></div>
+            </div>
+            <div class="rationale" id="rationale">
+                <h4>💡 Rationale:</h4>
+                <p id="rationaleText"></p>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <button class="btn btn-secondary" id="prevBtn" onclick="previousCard()">
+                ⬅️ Previous
+            </button>
+            <div class="counter" id="counter">1/101</div>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextCard()">
+                Next ➡️
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const medicalImages = {
+            'rh_immunoglobulin': 'https://images.unsplash.com/photo-1584467735871-8db9ac8e5e3a?w=400&h=200&fit=crop',
+            'oxytocin': 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=200&fit=crop',
+            'newborn_discharge': 'https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=400&h=200&fit=crop',
+            'apgar_scoring': 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop',
+            'cardiac_changes': 'https://images.unsplash.com/photo-1511895426328-dc8714191300?w=400&h=200&fit=crop',
+            'breast_engorgement': 'https://images.unsplash.com/photo-1584467735871-8db9ac8e5e3a?w=400&h=200&fit=crop',
+            'postpartum_care': 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=200&fit=crop',
+            'substance_abuse': 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop',
+            'hyperemesis': 'https://images.unsplash.com/photo-1584467735871-8db9ac8e5e3a?w=400&h=200&fit=crop',
+            'newborn_procedures': 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=200&fit=crop',
+            'prenatal_labs': 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop',
+            'newborn_identification': 'https://images.unsplash.com/photo-1584467735871-8db9ac8e5e3a?w=400&h=200&fit=crop',
+            'contraception': 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=200&fit=crop',
+            'ruptured_membranes': 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop',
+            'pregnancy_complications': 'https://images.unsplash.com/photo-1584467735871-8db9ac8e5e3a?w=400&h=200&fit=crop',
+            'betamethasone': 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=200&fit=crop',
+            'postpartum_assessment': 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop',
+            'shoulder_dystocia': 'https://images.unsplash.com/photo-1584467735871-8db9ac8e5e3a?w=400&h=200&fit=crop',
+            'nonstress_test': 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=200&fit=crop',
+            'laboratory_monitoring': 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop',
+            'fetal_monitoring': 'https://images.unsplash.com/photo-1584467735871-8db9ac8e5e3a?w=400&h=200&fit=crop',
+            'infant_safety': 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=200&fit=crop',
+            'labor_positions': 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop',
+            'prenatal_assessment': 'https://images.unsplash.com/photo-1584467735871-8db9ac8e5e3a?w=400&h=200&fit=crop',
+            'seizure_management': 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=200&fit=crop',
+            'breastfeeding_nutrition': 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop',
+            'leopold_maneuvers': 'https://images.unsplash.com/photo-1584467735871-8db9ac8e5e3a?w=400&h=200&fit=crop',
+            'nageles_rule': 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=200&fit=crop',
+            'contraction_test': 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop',
+            'diaphragm_care': 'https://images.unsplash.com/photo-1584467735871-8db9ac8e5e3a?w=400&h=200&fit=crop',
+            'newborn_assessment': 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=200&fit=crop',
+            'hydrotherapy': 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop',
+            'normal_newborn': 'https://images.unsplash.com/photo-1584467735871-8db9ac8e5e3a?w=400&h=200&fit=crop',
+            'perinatal_loss': 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=200&fit=crop',
+            'newborn_glucose': 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop',
+            'circumcision_care': 'https://images.unsplash.com/photo-1584467735871-8db9ac8e5e3a?w=400&h=200&fit=crop',
+            'breathing_techniques': 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=200&fit=crop',
+            'antepartum_priority': 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop',
+            'biophysical_profile': 'https://images.unsplash.com/photo-1584467735871-8db9ac8e5e3a?w=400&h=200&fit=crop',
+            'neonatal_sepsis': 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=200&fit=crop',
+            'pain_management': 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop',
+            'gonorrhea': 'https://images.unsplash.com/photo-1584467735871-8db9ac8e5e3a?w=400&h=200&fit=crop',
+            'parenting_behavior': 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=200&fit=crop',
+            'thrombocytopenia': 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop',
+            'prolapsed_cord': 'https://images.unsplash.com/photo-1584467735871-8db9ac8e5e3a?w=400&h=200&fit=crop',
+            'cultural_considerations': 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=200&fit=crop',
+            'gestational_diabetes': 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop',
+            'hiv_care': 'https://images.unsplash.com/photo-1584467735871-8db9ac8e5e3a?w=400&h=200&fit=crop',
+            'oral_contraceptives': 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=200&fit=crop',
+            'misoprostol': 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop',
+            'parvovirus': 'https://images.unsplash.com/photo-1584467735871-8db9ac8e5e3a?w=400&h=200&fit=crop',
+            'skin_to_skin': 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=200&fit=crop',
+            'placental_abruption': 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop',
+            'preeclampsia': 'https://images.unsplash.com/photo-1584467735871-8db9ac8e5e3a?w=400&h=200&fit=crop',
+            'sibling_bonding': 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=200&fit=crop',
+            'naloxone': 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop',
+            'prenatal_nutrition': 'https://images.unsplash.com/photo-1584467735871-8db9ac8e5e3a?w=400&h=200&fit=crop',
+            'jaundice': 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=200&fit=crop',
+            'newborn_screening': 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop',
+            'postpartum_hemorrhage': 'https://images.unsplash.com/photo-1584467735871-8db9ac8e5e3a?w=400&h=200&fit=crop',
+            'newborn_reflexes': 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=200&fit=crop',
+            'newborn_bathing': 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop',
+            'carboprost': 'https://images.unsplash.com/photo-1584467735871-8db9ac8e5e3a?w=400&h=200&fit=crop',
+            'variable_decelerations': 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=200&fit=crop',
+            'thrombophlebitis': 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop',
+            'cesarean_recovery': 'https://images.unsplash.com/photo-1584467735871-8db9ac8e5e3a?w=400&h=200&fit=crop',
+            'vital_signs': 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=200&fit=crop',
+            'fundal_height': 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop',
+            'anemia': 'https://images.unsplash.com/photo-1584467735871-8db9ac8e5e3a?w=400&h=200&fit=crop',
+            'phototherapy': 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=200&fit=crop',
+            'amniocentesis': 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop',
+            'fetal_movement': 'https://images.unsplash.com/photo-1584467735871-8db9ac8e5e3a?w=400&h=200&fit=crop',
+            'hypoglycemia': 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=200&fit=crop',
+            'preeclampsia_risk': 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop',
+            'respiratory_distress': 'https://images.unsplash.com/photo-1584467735871-8db9ac8e5e3a?w=400&h=200&fit=crop'
+        };
+
+        const questions = [
+            {
+                question: "1. A nurse is teaching a client about Rho(D) immunoglobulin (RhoGAM). Which of the following statements by the client indicated an understanding of the teaching?",
+                options: [
+                    "I will receive this medication if my baby is Rh-negative",
+                    "I will receive this medication at time of delivery",
+                    "I will need a second dose of this medication when my baby is 6 weeks old",
+                    "I will need this medication if I have an amniocentesis"
+                ],
+                correct: 3,
+                rationale: "Rho(D) immunoglobulin is administered after events that might cause fetomaternal hemorrhage, such as amniocentesis, to prevent Rh sensitization in Rh-negative mothers.",
+                image: 'rh_immunoglobulin',
+                hint: "Consider when fetomaternal hemorrhage might occur."
+            },
+            {
+                question: "2. A nurse is caring for a client who is to receive oxytocin (Pitocin) to augment her labor. Which of the following contraindicates the initiation of the oxytocin infusion and requires notification of the provider?",
+                options: [
+                    "Late decelerations",
+                    "Baseline variability",
+                    "Cessation of uterine dilation",
+                    "Prolonged active phase of labor"
+                ],
+                correct: 0,
+                rationale: "Late decelerations indicate uteroplacental insufficiency and are a contraindication for oxytocin administration as they may worsen fetal oxygenation.",
+                image: 'oxytocin',
+                hint: "Consider which fetal heart rate patterns indicate fetal distress."
+            },
+            {
+                question: "3. A nurse on the newborn unit is planning discharge for four clients. Which of the following will require care beyond that of a standard follow-up visit with the provider after delivery?",
+                options: [
+                    "A newborn being sent home after 22 hr after birth",
+                    "A newborn at 38 weeks of gestational age",
+                    "A newborn who is bottle feeding",
+                    "Twin newborns with Apgar scores of 8 and 9"
+                ],
+                correct: 0,
+                rationale: "Newborns discharged before 48 hours require additional follow-up within 48 hours of discharge to assess for jaundice, feeding issues, and other potential problems.",
+                image: 'newborn_discharge',
+                hint: "Consider special monitoring needs for early discharge."
+            },
+            {
+                question: "4. A nurse is assessing a newborn who has a weak cry and is grimacing. The nurse notes the newborn has a heart rate of 102/min, blueish extremities, and a flaccid muscle tone. Which of the following reflects the appropriate APGAR score?",
+                options: [
+                    "4",
+                    "5",
+                    "6",
+                    "7"
+                ],
+                correct: 1,
+                rationale: "APGAR scoring: Heart rate >100 (2 points), weak cry (1 point), grimacing (1 point), blue extremities (0 points), flaccid tone (0 points) = Total 4 points.",
+                image: 'apgar_scoring',
+                hint: "Calculate each component of the APGAR score systematically."
+            },
+            {
+                question: "5. A nurse is caring for a client who has a history of rheumatic disease, but no physical symptoms prior to pregnancy. The client begins to experience dyspnea, orthopnea, and pulmonary edema. Which of the following biological alterations explains this change?",
+                options: [
+                    "Increased maternal weight",
+                    "Increased blood volume",
+                    "Change in hematocrit levels",
+                    "Change in heart size"
+                ],
+                correct: 1,
+                rationale: "Pregnancy increases blood volume by 40-50%, which can decompensate pre-existing cardiac conditions that were previously asymptomatic.",
+                image: 'cardiac_changes',
+                hint: "Consider cardiovascular demands of pregnancy."
+            },
+            {
+                question: "6. A nurse is providing teaching about nonpharmacological pain management for a postpartum client who is breastfeeding and has engorgement. Which of the following methods should the nurse recommend?",
+                options: [
+                    "Cold cabbage leaves",
+                    "Modified lanolin cream",
+                    "A breast binder",
+                    "Breast shells"
+                ],
+                correct: 0,
+                rationale: "Cold cabbage leaves provide comfort through their anti-inflammatory properties and cooling effect for breast engorgement.",
+                image: 'breast_engorgement',
+                hint: "Consider traditional comfort measures for engorgement."
+            },
+            {
+                question: "7. A nurse is providing discharge teaching to a client who is postpartum about resuming sexual activity. Which of the following instructions should the nurse include in the teaching?",
+                options: [
+                    "You should use a water soluble gel for lubrication",
+                    "You can resume sexual activity in 10 days",
+                    "Your physical reaction to sexual stimulation will not be altered",
+                    "You will not ovulate for 3 months after delivery"
+                ],
+                correct: 0,
+                rationale: "Water-soluble lubricants can help with vaginal dryness that may occur postpartum, especially in breastfeeding mothers due to low estrogen levels.",
+                image: 'postpartum_care',
+                hint: "Consider common postpartum physiological changes."
+            },
+            {
+                question: "8. A nurse is admitting a client who is in labor. The client admits to recent cocaine use. For which of the following complications should the nurse assess?",
+                options: [
+                    "Abruptio placenta",
+                    "Placenta previa",
+                    "Preeclampsia",
+                    "Maternal bradycardia"
+                ],
+                correct: 0,
+                rationale: "Cocaine use increases the risk of placental abruption due to its vasoconstrictive effects on blood vessels.",
+                image: 'substance_abuse',
+                hint: "Consider the vascular effects of cocaine."
+            },
+            {
+                question: "9. A nurse is providing dietary teaching with a client who has hyperemesis gravidarum. Which of the following statements by the client indicates an understanding of the teaching?",
+                options: [
+                    "I should eat to taste instead of trying to balance my meals",
+                    "I will avoid having a snack at bedtime",
+                    "I will have 8 oz of hot tea with each meal",
+                    "I should pair my sweets with a starch instead of eating them alone"
+                ],
+                correct: 0,
+                rationale: "Clients with hyperemesis should eat whatever they can tolerate, as adequate calorie intake is priority over balanced meals during acute episodes.",
+                image: 'hyperemesis',
+                hint: "Consider the primary goal of nutritional management in hyperemesis."
+            },
+            {
+                question: "10. A nurse is preparing to collect a blood specimen from a newborn via a heel stick. Which of the following techniques should the nurse use to help minimize the pain of the procedure for the newborn?",
+                options: [
+                    "Warm the heel prior to the puncture",
+                    "Request a prescription for IM analgesic",
+                    "Use a manual lance blade to pierce the skin",
+                    "Swaddle the newborn after the heel puncture"
+                ],
+                correct: 3,
+                rationale: "Swaddling provides comfort and containment for newborns during painful procedures by providing security and limiting movement.",
+                image: 'newborn_procedures',
+                hint: "Consider non-pharmacological comfort measures for newborns."
+            },
+            {
+                question: "11. A nurse is conducting an initial prenatal visit for a client who is at 6 weeks gestation. Which of the following laboratory tests should be performed?",
+                options: [
+                    "24 hour urine for protein",
+                    "Group B streptococcus culture",
+                    "3-hr glucose tolerance",
+                    "Rubella titer"
+                ],
+                correct: 3,
+                rationale: "Rubella titer is part of routine initial prenatal labs to determine immunity status and need for postpartum vaccination.",
+                image: 'prenatal_labs',
+                hint: "Consider standard initial prenatal screening tests."
+            },
+            {
+                question: "12. A nurse is caring for a newborn who was transferred to the nursery 30 min after delivery. Which of the following actions should the nurse take first?",
+                options: [
+                    "Confirm the newborn's Apgar score",
+                    "Verify the newborn's identification",
+                    "Administer vitamin K IM to the newborn",
+                    "Determine the obstetrical risk factors"
+                ],
+                correct: 1,
+                rationale: "Proper identification is the priority to ensure newborn safety and prevent mix-ups in the nursery.",
+                image: 'newborn_identification',
+                hint: "Consider patient safety priorities."
+            },
+            {
+                question: "13. A nurse is assessing a young adult client in a women's health clinic who asks for a contraceptive. The client reports to the nurse a familial history of osteoporosis. Which of the following contraceptive methods is contraindicated for this client?",
+                options: [
+                    "Combined estrogen-progestin oral contraceptives",
+                    "An intrauterine device",
+                    "Medroxyprogestrone acetate (Depo-provera)",
+                    "Norelgestromin/ethinyl estradiol (Ortho Evra)"
+                ],
+                correct: 2,
+                rationale: "Depo-Provera can cause decreased bone mineral density, making it contraindicated in women with risk factors for osteoporosis.",
+                image: 'contraception',
+                hint: "Consider effects on bone density with different contraceptives."
+            },
+            {
+                question: "14. A nurse is admitting a client to the labor and delivery unit when the client states, 'my water just broke'. Which of the following is the priority intervention for the nurse to take?",
+                options: [
+                    "Perform Nitrazine testing",
+                    "Assess the amniotic fluid",
+                    "Check cervical dilation",
+                    "Monitor the fetal heart rate"
+                ],
+                correct: 3,
+                rationale: "Monitoring fetal heart rate is priority after rupture of membranes to assess for cord compression or other signs of fetal distress.",
+                image: 'ruptured_membranes',
+                hint: "Consider potential immediate risks after membrane rupture."
+            },
+            {
+                question: "15. A nurse in a clinic is caring for a client who is at 32 weeks of gestation. Which of the following clinical findings should alert the nurse to a potential complication?",
+                options: [
+                    "Fundal height is 34 cm",
+                    "Client reports diarrhea for 3 days",
+                    "Client reports ankle edema",
+                    "Blood pressure is 130/80"
+                ],
+                correct: 1,
+                rationale: "Diarrhea for 3 days can lead to dehydration and preterm labor, requiring evaluation in the third trimester.",
+                image: 'pregnancy_complications',
+                hint: "Consider gastrointestinal issues that could trigger labor."
+            },
+            {
+                question: "16. A nurse is caring for a client who is anemic at 32 weeks of gestation and is in preterm labor. The fetal monitor shows uterine contractions every 6 min, lasting 20-25 seconds, and an FHR of 150/min. The provider prescribed betamethasone (celestone) 12 mg IM. Which of the following outcomes should the nurse expect?",
+                options: [
+                    "Decreased uterine contractions",
+                    "An increase in the client's hemoglobin levels",
+                    "A reduction in respiratory distress in the newborn",
+                    "Increased production of antibodies in the Newborn"
+                ],
+                correct: 2,
+                rationale: "Betamethasone is administered to enhance fetal lung maturity and reduce the risk of respiratory distress syndrome in preterm infants.",
+                image: 'betamethasone',
+                hint: "Consider the purpose of antenatal corticosteroids."
+            },
+            {
+                question: "17. A nurse is caring for a client newly admitted to the PACU following a cesarean birth. Which of the following is the priority nursing assessment?",
+                options: [
+                    "Parent-child attachment",
+                    "Amount of postpartum lochia",
+                    "Patency of the IV catheter",
+                    "Quality and quantity of urine output"
+                ],
+                correct: 1,
+                rationale: "Assessing lochia is priority to detect postpartum hemorrhage, which is a leading cause of maternal mortality.",
+                image: 'postpartum_assessment',
+                hint: "Consider life-threatening postoperative complications."
+            },
+            {
+                question: "18. A nurse is caring for a client whose labor is not progressing due to shoulder dystocia of the infant. Which of the following actions should the nurse take?",
+                options: [
+                    "Apply fundal pressure",
+                    "Apply suprapubic pressure",
+                    "Place the client in the trendelenburg position",
+                    "Place the client in the fowlers position"
+                ],
+                correct: 1,
+                rationale: "Suprapubic pressure helps dislodge the anterior shoulder from behind the symphysis pubis in shoulder dystocia.",
+                image: 'shoulder_dystocia',
+                hint: "Consider maneuvers to relieve shoulder impaction."
+            },
+            {
+                question: "19. A nurse is planning care for a client who is to undergo a nonstress test. Which of the following should the nurse include in the plan of care?",
+                options: [
+                    "Maintain the client NPO throughout the procedure",
+                    "Place the client in a supine position",
+                    "Instruct the client to massage the abdomen to stimulate fetal movement",
+                    "Instruct the client to press the provided button each time fetal movement is detected"
+                ],
+                correct: 3,
+                rationale: "The client should mark fetal movements during a nonstress test to correlate with fetal heart rate accelerations.",
+                image: 'nonstress_test',
+                hint: "Consider how fetal movement is documented during NST."
+            },
+            {
+                question: "20. A nurse is caring for a client who has been hyperemesis gravidarum and is receiving IV fluid replacement. Which of the following assessment findings by the nurse should be reported to the provider?",
+                options: [
+                    "BUN 25",
+                    "Serum creatinine 0.8",
+                    "Urine output 280 mL in 8 hr",
+                    "Weight gain of 0.9kg in 24 hr"
+                ],
+                correct: 0,
+                rationale: "BUN of 25 mg/dL indicates dehydration and impaired renal function in a hyperemesis client receiving IV fluids.",
+                image: 'laboratory_monitoring',
+                hint: "Consider laboratory values indicating dehydration."
+            },
+            {
+                question: "21. A nurse is assessing a fetal heart monitor tracing of a client receiving oxytocin at 10 milliunits/min. Uterine contractions are noted every 60 to 90 seconds. After turning the client to a side-lying position, which of the following actions should the nurse take next?",
+                options: [
+                    "Discontinue the medication infusion",
+                    "Prepare to administer terbutaline subcutaneously",
+                    "Administer oxygen at 8 to 10 L/min by face mask",
+                    "Increase the maintenance IV fluid rate"
+                ],
+                correct: 0,
+                rationale: "Contractions every 60-90 seconds indicate uterine hyperstimulation, requiring immediate discontinuation of oxytocin.",
+                image: 'fetal_monitoring',
+                hint: "Consider signs of excessive uterine activity."
+            },
+            {
+                question: "22. A nurse is teaching a prenatal class about infant safety. Which of the following statements made by a parent indicated a need for further teaching?",
+                options: [
+                    "I will set my hot water heater no higher than 130F",
+                    "I will make sure the crib slats are no more than 2 3/8 inches apart",
+                    "I will refrain from using a comforter in the crib",
+                    "I will place the infant carrier on the floor when my baby is inside it"
+                ],
+                correct: 0,
+                rationale: "Hot water heaters should be set no higher than 120°F to prevent scald burns, not 130°F.",
+                image: 'infant_safety',
+                hint: "Consider burn prevention guidelines."
+            },
+            {
+                question: "23. A nurse is caring for a client who is in active labor and reports back pain. The nurse performs a vaginal exam and determines the client is 8cm dilated, 100% effaced, and -2 station. The fetus is in the occiput posterior position. Which of the following is an appropriate intervention?",
+                options: [
+                    "Perform effleurage during contractions",
+                    "Place the client in lithotomy position",
+                    "Assist the client to the hands and knees position",
+                    "Apply a fetal scalp electrode"
+                ],
+                correct: 2,
+                rationale: "Hands and knees position helps rotate the fetus from occiput posterior to occiput anterior position, relieving back pain.",
+                image: 'labor_positions',
+                hint: "Consider positions that facilitate fetal rotation."
+            },
+            {
+                question: "24. A nurse is assessing a client during a weekly prenatal visit that is at 38 weeks of gestation. Which of the following client findings should the nurse report to the provider?",
+                options: [
+                    "Blood pressure 136/88",
+                    "Report of insomnia",
+                    "Weight gain of 2.2 kg",
+                    "Report of Braxton-Hicks contractions"
+                ],
+                correct: 2,
+                rationale: "Weight gain of 2.2 kg (approximately 5 lbs) in one week may indicate fluid retention and developing preeclampsia.",
+                image: 'prenatal_assessment',
+                hint: "Consider signs of developing preeclampsia."
+            },
+            {
+                question: "25. A nurse is caring for a client who is pregnant and has epilepsy. The nurse observes the client having a seizure. After turning the client's head to one side, which of the following actions should the nurse take next?",
+                options: [
+                    "Monitor the fetal heart rate",
+                    "Assess uterine activity",
+                    "Administer oxygen via a non-breather mask",
+                    "Start a bolus of IV fluids"
+                ],
+                correct: 2,
+                rationale: "Administering oxygen addresses potential maternal and fetal hypoxia during and after a seizure.",
+                image: 'seizure_management',
+                hint: "Consider immediate needs during a seizure event."
+            },
+            {
+                question: "26. A nurse is providing discharge instructions to a client who had a vaginal delivery and is breastfeeding her newborn. Which of the following statements indicates an understanding of the teaching?",
+                options: [
+                    "I will need to eat an additional 330 calories a day while I'm breastfeeding",
+                    "I will change my perineal pad at least twice a day",
+                    "I will massage my uterus daily for 7 days",
+                    "I will breastfeed my baby every 2 hours"
+                ],
+                correct: 0,
+                rationale: "Breastfeeding women need approximately 330-400 additional calories daily to support milk production.",
+                image: 'breastfeeding_nutrition',
+                hint: "Consider nutritional needs for lactation."
+            },
+            {
+                question: "27. A nurse is caring for a client who is at 38 weeks of gestation. Which of the following actions should the nurse take prior to applying an external transducer for fetal monitoring?",
+                options: [
+                    "Assessment of dilation and effacement",
+                    "Leopold maneuvers",
+                    "Sterile speculum exam",
+                    "Nitrazine test"
+                ],
+                correct: 1,
+                rationale: "Leopold maneuvers help determine fetal position and placement of the external monitor transducer.",
+                image: 'leopold_maneuvers',
+                hint: "Consider how to optimize external monitor placement."
+            },
+            {
+                question: "28. A client who is pregnant presents to a prenatal clinic for her first visit. She tells the nurse that her last normal menstrual period began Oct 13. Using Nagele's rule, the nurse should determine the client's estimated date of delivery as which of the following?",
+                options: [
+                    "July 6",
+                    "July 13",
+                    "July 20",
+                    "July 27"
+                ],
+                correct: 2,
+                rationale: "Nagele's rule: October 13 - 3 months = July 13 + 7 days = July 20.",
+                image: 'nageles_rule',
+                hint: "Remember Nagele's rule: LMP - 3 months + 7 days."
+            },
+            {
+                question: "29. A nurse is caring for a client undergoing an oxytocin-stimulated contraction test. The nurse notes three contractions in 10 min with late decelerations occurring with two of the contractions. Which of the following findings should the nurse report to the provider",
+                options: [
+                    "Reactive",
+                    "Nonreactive",
+                    "Positive",
+                    "Negative"
+                ],
+                correct: 2,
+                rationale: "Late decelerations with contractions indicate a positive contraction stress test, suggesting uteroplacental insufficiency.",
+                image: 'contraction_test',
+                hint: "Consider interpretation of contraction stress test results."
+            },
+            {
+                question: "30. A nurse is providing family planning education to a client who has decided to use a diaphragm. Which of the following should the nurse include in the plan of care?",
+                options: [
+                    "You should replace the diaphragm every 3 years",
+                    "You should leave the diaphragm in place for at least 6 hours after intercourse",
+                    "You should use an oil based product as a lubricant when inserting the diaphragm",
+                    "You should insert the diaphragm when your bladder is full"
+                ],
+                correct: 1,
+                rationale: "The diaphragm should remain in place for 6-8 hours after intercourse to ensure effectiveness.",
+                image: 'diaphragm_care',
+                hint: "Consider proper use timing for barrier methods."
+            },
+            {
+                question: "31. A nurse is assessing a newborn. Which of the following images indicate an appropriate technique to assess a newborn?",
+                options: [
+                    "Measuring head circumference above eyebrows and ears",
+                    "Measuring chest circumference at nipple line",
+                    "Assessing length from head to heel",
+                    "Weighing without clothing"
+                ],
+                correct: 0,
+                rationale: "Head circumference is measured at the greatest circumference, above the eyebrows and ears and around the occipital prominence.",
+                image: 'newborn_assessment',
+                hint: "Consider standard newborn measurement techniques."
+            },
+            {
+                question: "32. A nurse is caring for a client who is using jet hydrotherapy during labor. The nurse is aware that which of the following methods of monitoring the fetal heart rate is contraindicated?",
+                options: [
+                    "A Doppler device",
+                    "A fetoscope",
+                    "A wireless external monitor device",
+                    "An internal electrode"
+                ],
+                correct: 3,
+                rationale: "Internal electrodes are contraindicated during hydrotherapy due to infection risk and electrical safety concerns.",
+                image: 'hydrotherapy',
+                hint: "Consider infection control with invasive monitoring."
+            },
+            {
+                question: "33. A nurse is assessing a newborn. Which of the following findings are expected? (Select all that apply)",
+                options: [
+                    "Slight yellow skin",
+                    "Breast nodule is 6 mm",
+                    "Posterior fontanel larger than the anterior fontanel",
+                    "Overlapping suture lines",
+                    "Lanugo over the shoulders"
+                ],
+                correct: 1,
+                rationale: "Breast nodules, overlapping suture lines, and lanugo are normal newborn findings.",
+                image: 'normal_newborn',
+                hint: "Consider typical newborn physical characteristics."
+            },
+            {
+                question: "34. A nurse is caring for a client who has had a perinatal death. Which of the following statements is an appropriate response by the nurse?",
+                options: [
+                    "This happens for a reason",
+                    "This must be hard for you",
+                    "I understand how you feel",
+                    "You're young and will be able to have other children"
+                ],
+                correct: 1,
+                rationale: "Acknowledging the difficulty of the situation validates the client's feelings without minimizing the loss.",
+                image: 'perinatal_loss',
+                hint: "Consider therapeutic communication techniques for grief."
+            },
+            {
+                question: "35. A nurse is assessing a newborn who is 24 hr old. Which of the following is an appropriate action for the nurse to take?",
+                options: [
+                    "Initiate oxygen via nasal canula",
+                    "Administer IV bolus of .9 NS",
+                    "Obtain a blood glucose level",
+                    "Place the newborn in a warmer"
+                ],
+                correct: 2,
+                rationale: "Blood glucose monitoring at 24 hours helps detect neonatal hypoglycemia, especially in at-risk infants.",
+                image: 'newborn_glucose',
+                hint: "Consider routine newborn screening timing."
+            },
+            {
+                question: "36. A nurse is providing discharge instructions to client whose infant was circumcised using the clamp the technique. Which of the following responses by the client indicates an understanding of the teaching?",
+                options: [
+                    "I will apply the diaper loosely if bleeding occurs",
+                    "I will put petroleum jelly around the glans during each diaper change",
+                    "I will wipe off any yellow exudate that forms on the glans",
+                    "I will remove the plastic ring after 7 days"
+                ],
+                correct: 1,
+                rationale: "Petroleum jelly protects the healing circumcision site from urine and stool irritation and prevents sticking to the diaper.",
+                image: 'circumcision_care',
+                hint: "Consider wound care principles for circumcision."
+            },
+            {
+                question: "37. A client in the transitional phase of labor is using breathing techniques to manage her pain. Which of the following actions by the client should indicate to the nurse that the clients plan of care should be altered?",
+                options: [
+                    "The client can talk but not walk through contractions",
+                    "The client increases her rate of breathing to relax",
+                    "The client requests to move from the chair to the bed",
+                    "The client reports tingling sensations in her fingers"
+                ],
+                correct: 3,
+                rationale: "Tingling sensations indicate hyperventilation from breathing too rapidly, requiring intervention to prevent respiratory alkalosis.",
+                image: 'breathing_techniques',
+                hint: "Consider signs of hyperventilation."
+            },
+            {
+                question: "38. A nurse on an antepartum unit is reviewing the assessment findings of four clients who are in the third trimester of pregnancy. Which of the following assessment findings is the highest priority?",
+                options: [
+                    "A client who has gestational diabetes and a fasting blood glucose of 120",
+                    "A client who is reporting epigastric pain",
+                    "A client who has a HgB of 10",
+                    "A client who reports urinary frequency and burning upon urination"
+                ],
+                correct: 1,
+                rationale: "Epigastric pain can indicate developing HELLP syndrome, a severe variant of preeclampsia requiring immediate intervention.",
+                image: 'antepartum_priority',
+                hint: "Consider symptoms of severe preeclampsia complications."
+            },
+            {
+                question: "39. A nurse is providing education for a client who is in her third trimester and is scheduled for a biophysical profile. The nurse should tell the client that which of the following variables is included in the test?",
+                options: [
+                    "Gestational age",
+                    "L/S ratio",
+                    "Amniotic fluid index",
+                    "Doppler flow analysis"
+                ],
+                correct: 2,
+                rationale: "Amniotic fluid index is one component of the biophysical profile, along with fetal breathing, movement, tone, and heart rate reactivity.",
+                image: 'biophysical_profile',
+                hint: "Consider components of the biophysical profile."
+            },
+            {
+                question: "40. A nurse is performing a newborn assessment 12 hr after delivery. Which of the following findings indicate possible neonatal sepsis? (Select all that apply)",
+                options: [
+                    "Temperature instability",
+                    "Tachypnea",
+                    "Hypertonicity",
+                    "Nasal flaring",
+                    "Irritability"
+                ],
+                correct: 0,
+                rationale: "Temperature instability, tachypnea, nasal flaring, and irritability are signs of possible neonatal sepsis.",
+                image: 'neonatal_sepsis',
+                hint: "Consider subtle signs of infection in newborns."
+            },
+            {
+                question: "41. A nurse is caring for a client in labor who is reporting excessive pain. Which of the following interventions requires the nurse to hold an additional certification or licensure?",
+                options: [
+                    "Acupuncture",
+                    "Aromatherapy",
+                    "Effleurage",
+                    "Counterpressure"
+                ],
+                correct: 0,
+                rationale: "Acupuncture requires specialized training and certification beyond basic nursing licensure.",
+                image: 'pain_management',
+                hint: "Consider scope of practice requirements."
+            },
+            {
+                question: "42. A nurse is caring for a client who is at 32-weeks of gestation and has gonorrhea. This infection places the client at increased risk for which of the following during pregnancy?",
+                options: [
+                    "Excessive bleeding",
+                    "Oligohydramnios",
+                    "Premature rupture of membranes",
+                    "Proteinuria"
+                ],
+                correct: 2,
+                rationale: "Gonorrhea increases the risk of PROM and preterm labor due to ascending infection and inflammation.",
+                image: 'gonorrhea',
+                hint: "Consider complications of untreated STIs in pregnancy."
+            },
+            {
+                question: "43. A nurse is observing a mother caring for her newborn who is crying. Which of the following actions by the mother should the nurse recognize as a positive parenting behavior?",
+                options: [
+                    "Lays the newborn across her lap and gently sways",
+                    "Places the newborn in the crib in a prone position",
+                    "Offers the newborn a pacifier dipped in milk",
+                    "Prepares a bottle of milk mixed with rice cereal"
+                ],
+                correct: 0,
+                rationale: "Gentle swaying and holding provides comfort and promotes bonding, representing positive parenting behavior.",
+                image: 'parenting_behavior',
+                hint: "Consider developmentally appropriate soothing techniques."
+            },
+            {
+                question: "44. A nurse is caring for a client who is postpartum and has a history of preeclampsia. Upon assessment, the nurse observes petechiae and serosanguineous fluid oozing from the IV insertion site. Which of the following findings should be reported to the provider?",
+                options: [
+                    "HCT 39%",
+                    "Serum albumin 4.5",
+                    "WBC count of 9,000",
+                    "Platelet count of 50,000"
+                ],
+                correct: 3,
+                rationale: "Platelet count of 50,000 with bleeding manifestations indicates significant thrombocytopenia requiring intervention.",
+                image: 'thrombocytopenia',
+                hint: "Consider laboratory values associated with bleeding disorders."
+            },
+            {
+                question: "45. A nurse is providing education about family bonding to parents who recently adopted a newborn. The nurse should make which of the following suggestions to enable the family's 7-year-old to accept the new family member?",
+                options: [
+                    "Allow the sibling to hold the newborn during the bath",
+                    "Make sure the sibling kisses the newborn each night",
+                    "Encourage the sibling to sing to help soothe the newborn",
+                    "Switch the sibling's room with the nursery"
+                ],
+                correct: 2,
+                rationale: "Encouraging the sibling to participate in soothing activities promotes positive interaction and acceptance.",
+                image: 'sibling_bonding',
+                hint: "Consider age-appropriate involvement for siblings."
+            },
+            {
+                question: "46. A nurse is caring for a client who is at 38 weeks of gestation and is in labor. The nurse notes late decelerations on the fetal monitor:",
+                options: [
+                    "Reposition the client on her side",
+                    "Elevate the client's legs",
+                    "Increase the maintenance IV solution",
+                    "Palpate the uterus to assess for tachy systole and then administer oxygen via face mask at 8L/min"
+                ],
+                correct: 0,
+                rationale: "Repositioning to lateral position relieves aortocaval compression and improves placental perfusion for late decelerations.",
+                image: 'fetal_monitoring',
+                hint: "Consider initial interventions for late decelerations."
+            },
+            {
+                question: "47. A nurse is teaching a client who is in preterm labor about terbutaline (brethine). Which of the following statements by the client indicates an understanding of the teaching?",
+                options: [
+                    "I will get injections of the medication once a day until my labor stops",
+                    "My blood sugar may be low while I'm on this medication",
+                    "I will have blood tests because my potassium might decrease",
+                    "My blood pressure may increase while I'm on the medication"
+                ],
+                correct: 2,
+                rationale: "Terbutaline can cause hypokalemia, requiring monitoring of potassium levels during therapy.",
+                image: 'laboratory_monitoring',
+                hint: "Consider electrolyte effects of tocolytic medications."
+            },
+            {
+                question: "48. A nurse is caring for a client who is in labor with right occiput posterior position. The client is dilated to 8 cm and reports back pain. Which of the following is an appropriate action for the nurse to take?",
+                options: [
+                    "Apply sacral counter-pressure",
+                    "Perform transcutaneous electrical nerve stimulation",
+                    "Initiate slow-paced breathing",
+                    "Assist with biofeedback"
+                ],
+                correct: 0,
+                rationale: "Sacral counter-pressure directly addresses back pain associated with occiput posterior position.",
+                image: 'labor_positions',
+                hint: "Consider interventions specifically for back labor."
+            },
+            {
+                question: "49. A nurse is caring for a client who is in premature labor at 32 weeks of gestation and is receiving magnesium sulfate for tocolytic therapy. The nurse should report which of the following findings to the provider?",
+                options: [
+                    "Respiratory rate of 12/min",
+                    "Absent deep tendon reflexes",
+                    "Client report of hot flashes",
+                    "Serum calcium level of 9.5"
+                ],
+                correct: 1,
+                rationale: "Absent deep tendon reflexes indicate magnesium toxicity requiring immediate intervention.",
+                image: 'laboratory_monitoring',
+                hint: "Consider signs of magnesium toxicity."
+            },
+            {
+                question: "50. A nurse is performing an admission assessment on a newborn who is large for gestational age. Which of the following findings indicates a need for further assessment?",
+                options: [
+                    "Heel stick blood glucose of 50 mg/dl",
+                    "Respirations 50/min",
+                    "Acrocyanosis",
+                    "Jitteriness"
+                ],
+                correct: 3,
+                rationale: "Jitteriness in a LGA newborn may indicate hypoglycemia requiring evaluation.",
+                image: 'hypoglycemia',
+                hint: "Consider metabolic complications in LGA newborns."
+            },
+            {
+                question: "51. A nurse is providing teaching to a client of normal weight who is at 10 weeks of gestation. Which of the following statements should indicate to the nurse that the clients accepting expected body image changes related to pregnancy?",
+                options: [
+                    "I will not gain more than 10 to 15 pounds during pregnancy",
+                    "I will use new positions during intercourse",
+                    "I hope I do not get a dark line up my abdomen",
+                    "I will not be able to wear my bikini if I get stretch marks"
+                ],
+                correct: 1,
+                rationale: "Adapting to physical changes and modifying activities shows acceptance of body changes during pregnancy.",
+                image: 'pregnancy_changes',
+                hint: "Consider positive adaptation to pregnancy changes."
+            },
+            {
+                question: "52. A nurse is providing education about car seat safety to the parents of a newborn. Which of the following should be included in the teaching?",
+                options: [
+                    "Secure the car seat harness at the newborns waist",
+                    "Install the car seat facing forward in the car's back seat",
+                    "Position the newborn in the car seat at a 45 degree angle",
+                    "Obtain approval from hospital staff before purchasing the car seat"
+                ],
+                correct: 2,
+                rationale: "A 45-degree angle maintains the newborn's airway and prevents positional asphyxia in the car seat.",
+                image: 'infant_safety',
+                hint: "Consider optimal positioning for newborn airway."
+            },
+            {
+                question: "53. A nurse is caring for a client who is 1 day post-vaginal delivery. The nurse determines the client's fundus is firm, located 2 finger breadths above the umbilicus, and deviated to the left. Which of the following actions should she take first?",
+                options: [
+                    "Insert an indwelling urinary catheter",
+                    "Notify the provider",
+                    "Assist the client to empty her bladder",
+                    "Encourage the client to ambulate"
+                ],
+                correct: 2,
+                rationale: "A full bladder can displace the uterus, so emptying the bladder should be attempted first before other interventions.",
+                image: 'postpartum_assessment',
+                hint: "Consider common causes of uterine displacement."
+            },
+            {
+                question: "54. A nurse in a provider's office is assessing a client who is breastfeeding and reports a fever and body aches. Which of the following additional clinical findings is associated with mastitis?",
+                options: [
+                    "Pink shiny nipples and a visible rash",
+                    "Burning or stinging of the breast during feedings",
+                    "Unilateral breast pain with tenderness",
+                    "Firm areolae with flattened nipples"
+                ],
+                correct: 2,
+                rationale: "Mastitis typically presents with unilateral breast pain, tenderness, redness, and systemic symptoms like fever.",
+                image: 'breast_engorgement',
+                hint: "Consider localized vs systemic breast infection symptoms."
+            },
+            {
+                question: "55. A nurse is teaching the mother of a newborn about erythromycin ophthalmic ointment 0.5%. Which of the following should be included in the teaching?",
+                options: [
+                    "We will need you to sign a consent form prior to administration",
+                    "It is required by law that newborns receive this treatment",
+                    "We will administer this medication 3 hr after birth of the newborn",
+                    "We will administer this medication for HPV prophylaxis"
+                ],
+                correct: 1,
+                rationale: "Erythromycin ointment is legally required in most states for ophthalmia neonatorum prophylaxis against gonorrhea and chlamydia.",
+                image: 'newborn_procedures',
+                hint: "Consider legal requirements for newborn care."
+            },
+            {
+                question: "56. A nurse is caring for a client who has a vaginal hematoma in the immediate postpartum period. Which of the following assessment findings should the nurse expect to find?",
+                options: [
+                    "Lochia serosa draining from vagina",
+                    "Pressure in the vagina",
+                    "Intermittent vaginal pain",
+                    "Yellow exudate draining from vagina"
+                ],
+                correct: 1,
+                rationale: "Vaginal hematomas cause pressure and pain due to blood accumulation in the tissues.",
+                image: 'postpartum_complications',
+                hint: "Consider symptoms of localized bleeding."
+            },
+            {
+                question: "57. A nurse on postpartum unit is caring for a client who has idiopathic thrombocytopenia purpura. Which of the following assessment findings should the nurse expect to find?",
+                options: [
+                    "Decreased platelet count",
+                    "Increased ESR",
+                    "Decreased megakaryocytes",
+                    "Increased WBC"
+                ],
+                correct: 0,
+                rationale: "ITP is characterized by decreased platelet count due to autoimmune platelet destruction.",
+                image: 'thrombocytopenia',
+                hint: "Consider the pathophysiology of ITP."
+            },
+            {
+                question: "58. A nurse is caring for a client who is in labor and has ruptured membranes and one inch of the umbilical cord protruding into the vagina. After calling for assistance, which of the following is a priority nursing action?",
+                options: [
+                    "Place a rolled towel beneath one of the client's hips",
+                    "Apply internal upward pressure to the presenting part",
+                    "Administer oxygen at 10L/min",
+                    "Increase the IV infusion rate"
+                ],
+                correct: 1,
+                rationale: "Applying upward pressure relieves cord compression in prolapsed cord while preparing for emergency delivery.",
+                image: 'prolapsed_cord',
+                hint: "Consider immediate interventions for cord prolapse."
+            },
+            {
+                question: "59. A nurse is caring for a client and her newborn whose culture differs from the nurse's. Which of the following indicated a need for intervention by the nurse?",
+                options: [
+                    "Placing of a belly band lightly over the newborn's navel",
+                    "Delaying feeding until breast milk comes in",
+                    "Waiting to name the newborn",
+                    "Using a cradle board to support the newborn"
+                ],
+                correct: 1,
+                rationale: "Delaying feeding can lead to newborn dehydration and hypoglycemia, requiring intervention regardless of cultural practices.",
+                image: 'cultural_considerations',
+                hint: "Consider when safety overrides cultural practices."
+            },
+            {
+                question: "60. A nurse is assessing a client who has gestational diabetes mellitus and is experiencing hyperglycemia. Which of the following findings should the nurse expect?",
+                options: [
+                    "Reports increased urinary output",
+                    "Diaphoresis",
+                    "Reports blurred vision",
+                    "Shallow respirations"
+                ],
+                correct: 0,
+                rationale: "Hyperglycemia causes osmotic diuresis, leading to increased urinary output and thirst.",
+                image: 'gestational_diabetes',
+                hint: "Consider classic symptoms of hyperglycemia."
+            },
+            {
+                question: "61. A nurse is caring for a client who is at 22 weeks of gestation and is HIV positive. Which of the following actions should the nurse take?",
+                options: [
+                    "Administer penicillin G 2.4 million units IM to the client",
+                    "Instruct the client to schedule an annual pelvic examination",
+                    "Tell the client she will start medication for HIV immediately after delivery",
+                    "Report the client's condition to the local health department"
+                ],
+                correct: 3,
+                rationale: "HIV is a reportable condition to public health departments for surveillance and prevention purposes.",
+                image: 'hiv_care',
+                hint: "Consider public health reporting requirements."
+            },
+            {
+                question: "62. A nurse is providing teaching for a client who has a new prescription for combined oral contraceptives. Which of the following findings should the nurse include as an adverse effect of the medication?",
+                options: [
+                    "Depression",
+                    "Polyuria",
+                    "Hypotension",
+                    "Urticaria"
+                ],
+                correct: 0,
+                rationale: "Mood changes including depression can occur with combined oral contraceptives due to hormonal effects.",
+                image: 'oral_contraceptives',
+                hint: "Consider psychological effects of hormonal contraception."
+            },
+            {
+                question: "63. A nurse is providing teaching to a client who is at 40 weeks of gestation and has a new prescription for misoprostol. Which of the following instruction should the nurse include in the teaching?",
+                options: [
+                    "\"I can administer oxytocin 4 hours after the insertion of the medication.\"",
+                    "\"You will need a full bladder prior to the insertion of the medication.\"",
+                    "\"Remain in a side-lying position for 15 minutes after the medication is inserted.\"",
+                    "\"An antacid will be given 20 minutes prior to the insertion of the medication.\""
+                ],
+                correct: 0,
+                rationale: "Oxytocin can be administered after misoprostol to augment labor if needed, typically after an appropriate interval.",
+                image: 'misoprostol',
+                hint: "Consider medication sequencing for labor induction."
+            },
+            {
+                question: "64. A nurse is caring for a prenatal client who has parvovirus B19 (fifth disease). Which of the following actions should the nurse take?",
+                options: [
+                    "Administer antiviral medication",
+                    "Schedule an ultrasound examination",
+                    "Administer Haemophilus influenzae type b vaccine",
+                    "Schedule an indirect Coombs' test"
+                ],
+                correct: 1,
+                rationale: "Parvovirus B19 can cause fetal anemia and hydrops, requiring ultrasound monitoring for complications.",
+                image: 'parvovirus',
+                hint: "Consider fetal complications of viral infections."
+            },
+            {
+                question: "65. A nurse is preparing to collect a blood specimen from a newborn via a heel stick. Which of the following techniques should the nurse use to help minimize the pain of the procedure for the newborn?",
+                options: [
+                    "Apply a cool pack for 10 min to the heel prior to the puncture",
+                    "Request a prescription for IM analgesic",
+                    "Use a manual lance blade to pierce the skin",
+                    "Place the newborn skin to skin on the mother's chest"
+                ],
+                correct: 3,
+                rationale: "Skin-to-skin contact provides comfort and pain relief for newborns during procedures.",
+                image: 'skin_to_skin',
+                hint: "Consider non-pharmacological pain management."
+            },
+            {
+                question: "66. A nurse is performing a vaginal examination on a client who is in labor and observes the umbilical cord protruding from the vagina. After calling for assistance, which of the following actions should the nurse take?",
+                options: [
+                    "Insert two gloved fingers into the vagina and apply upward pressure to the presenting part",
+                    "Wrap the visible cord tightly with sterile, dry gauze",
+                    "Apply oxygen to the client at 2 L/min via nasal cannula",
+                    "Place the client in the lithotomy position and apply fundal pressure"
+                ],
+                correct: 0,
+                rationale: "Applying upward pressure relieves cord compression while preparing for emergency cesarean delivery.",
+                image: 'prolapsed_cord',
+                hint: "Consider immediate cord prolapse management."
+            },
+            {
+                question: "67. A nurse is caring for a client who is at 24 weeks of gestation and has a suspected placental abruption. Which of the following laboratory tests should the nurse expect the provider to prescribe?",
+                options: [
+                    "Kleihauer-Betke test",
+                    "Progesterone serum level",
+                    "Lecithin/sphingomyelin (L/S) ratio",
+                    "Maternal Alpha-fetoprotein (AFP)"
+                ],
+                correct: 0,
+                rationale: "Kleihauer-Betke test detects fetomaternal hemorrhage, which occurs in placental abruption.",
+                image: 'placental_abruption',
+                hint: "Consider tests that detect fetal blood in maternal circulation."
+            },
+            {
+                question: "68. A nurse is admitting a client who is in labor. The client admits to recent cocaine use. For which of the following complications should the nurse assess?",
+                options: [
+                    "Abruptio placenta",
+                    "Placenta previa",
+                    "Preeclampsia",
+                    "Maternal bradycardia"
+                ],
+                correct: 0,
+                rationale: "Cocaine's vasoconstrictive effects increase the risk of placental abruption.",
+                image: 'substance_abuse',
+                hint: "Consider vascular effects of stimulant drugs."
+            },
+            {
+                question: "69. A nurse is assessing a client who has severe preeclampsia. Which of the following manifestations should the nurse expect?",
+                options: [
+                    "2+ deep tendon reflexes",
+                    "Proteinuria of 200 mg in a 24-hr specimen",
+                    "Polyuria",
+                    "Blurred vision"
+                ],
+                correct: 3,
+                rationale: "Blurred vision indicates central nervous system involvement in severe preeclampsia.",
+                image: 'preeclampsia',
+                hint: "Consider symptoms of severe preeclampsia."
+            },
+            {
+                question: "70. A nurse is providing education about family bonding to parents who recently adopted a newborn. The nurse should make which of the following suggestions to aid the family's 7-year-old child in accepting the new family member?",
+                options: [
+                    "Allow the sibling to hold the newborn during a bath",
+                    "Make sure the sibling kisses the newborn each night",
+                    "Obtain a gift from the newborn to present to the sibling",
+                    "Switch the sibling's room with the nursery"
+                ],
+                correct: 2,
+                rationale: "A gift from the newborn helps the sibling feel included and valued in the new family dynamic.",
+                image: 'sibling_bonding',
+                hint: "Consider strategies to promote sibling acceptance."
+            },
+            {
+                question: "71. A nurse is assessing a client who is receiving morphine via IV bolus for pain following a cesarean birth. The nurse notes a respiratory rate of 8/min. which of the following medication should the nurse administer?",
+                options: [
+                    "Fentanyl",
+                    "Butorphanol",
+                    "Naloxone",
+                    "Meperidine"
+                ],
+                correct: 2,
+                rationale: "Naloxone is the antidote for opioid-induced respiratory depression.",
+                image: 'naloxone',
+                hint: "Consider opioid reversal agents."
+            },
+            {
+                question: "72. A nurse is teaching a client who is at 10 weeks of gestation about nutrition during pregnancy. Which of the following statements by the client indicates an understanding of the teaching?",
+                options: [
+                    "\"I should increase my protein intake to 60 grams each day.\"",
+                    "\"I should drink 2 liters of water each day.\"",
+                    "\"I should increase my overall daily calorie intake by 300 calories.\"",
+                    "\"I should take 600 micrograms of folic acid each day.\""
+                ],
+                correct: 3,
+                rationale: "The recommended folic acid supplementation during pregnancy is 600 mcg daily to prevent neural tube defects.",
+                image: 'prenatal_nutrition',
+                hint: "Consider standard prenatal vitamin recommendations."
+            },
+            {
+                question: "73. A nurse is assessing a newborn 12 hr after birth. Which of the following manifestations should the nurse report to the provider?",
+                options: [
+                    "Acrocyanosis",
+                    "Transient strabismus",
+                    "Jaundice",
+                    "Caput succedaneum"
+                ],
+                correct: 2,
+                rationale: "Jaundice within the first 24 hours is pathological and requires evaluation.",
+                image: 'jaundice',
+                hint: "Consider timing of newborn jaundice."
+            },
+            {
+                question: "74. A nurse is observing a new parent caring for her crying newborn who is bottle feeding. Which of the following actions by the parent should the nurse recognize as positive parenting behavior?",
+                options: [
+                    "Lays the newborn across her lap and gently sways",
+                    "Places the newborn in the crib in a prone position",
+                    "Offers the newborn a pacifier dipped in formula",
+                    "Prepares a bottle of formula mixed with rice cereal"
+                ],
+                correct: 0,
+                rationale: "Gentle swaying and holding provides comfort and promotes secure attachment.",
+                image: 'parenting_behavior',
+                hint: "Consider developmentally appropriate soothing."
+            },
+            {
+                question: "75. A nurse is teaching a newly licensed nurse about collecting a specimen for the universal newborn screening. Which of the following statement should the nurse include in the teaching?",
+                options: [
+                    "\"Obtain an informed consent prior to obtaining the specimen.\"",
+                    "\"Collect at least 1 milliliter of urine for the test.\"",
+                    "\"Ensure that the newborn has been receiving feedings for 24-hours prior to obtaining the specimens.\"",
+                    "\"Premature newborns may have false negative tests due to immature development of liver enzymes.\""
+                ],
+                correct: 2,
+                rationale: "Newborn screening should be performed after 24 hours of feeding to ensure accurate metabolic testing.",
+                image: 'newborn_screening',
+                hint: "Consider timing requirements for metabolic screening."
+            },
+            {
+                question: "76. A nurse is caring for client who has uterine atony and is experiencing postpartum hemorrhage, which of the following actions is the nurse's priority?",
+                options: [
+                    "Check the client's capillary refill",
+                    "Massage the client's fundus",
+                    "Insert an indwelling urinary catheter for the client",
+                    "Prepare the client for a blood transfusion"
+                ],
+                correct: 1,
+                rationale: "Fundal massage is the first-line intervention for uterine atony to stimulate uterine contraction and control bleeding.",
+                image: 'postpartum_hemorrhage',
+                hint: "Consider initial management of postpartum hemorrhage."
+            },
+            {
+                question: "77. A nurse is performing a physical assessment of a newborn upon admission to the nursery. Which of the following manifestations should the nurse expect? (Select all that apply)",
+                options: [
+                    "Yellow sclera",
+                    "Acrocyanosis",
+                    "Posterior fontanel larger than the anterior fontanel",
+                    "Positive Babinski reflex",
+                    "Two umbilical arteries visible"
+                ],
+                correct: 1,
+                rationale: "Acrocyanosis, positive Babinski reflex, and two umbilical arteries are normal newborn findings.",
+                image: 'normal_newborn',
+                hint: "Consider typical newborn neurological and vascular findings."
+            },
+            {
+                question: "78. A nurse is demonstrating to a client how to bathe their newborn. In which order should the nurse perform the following actions?",
+                options: [
+                    "Wipe eyes → Wash neck → Clean umbilical cord → Wash legs → Clean diaper area",
+                    "Wash legs → Clean diaper area → Wipe eyes → Wash neck → Clean umbilical cord",
+                    "Clean umbilical cord → Wash legs → Wipe eyes → Wash neck → Clean diaper area",
+                    "Wash neck → Clean umbilical cord → Wipe eyes → Wash legs → Clean diaper area"
+                ],
+                correct: 0,
+                rationale: "Newborn bathing should proceed from cleanest to dirtiest areas: eyes first, then face, neck, body, umbilical cord, legs, and finally diaper area.",
+                image: 'newborn_bathing',
+                hint: "Consider infection control principles in bathing sequence."
+            },
+            {
+                question: "79. A nurse is assessing a client who received carboprost (Oxytocic) for postpartum hemorrhage. Which of the following findings is an adverse effect of the medication?",
+                options: [
+                    "Hypertension",
+                    "Hypothermia",
+                    "Constipation",
+                    "Muscle weakness"
+                ],
+                correct: 0,
+                rationale: "Carboprost can cause hypertension as an adverse effect due to its vasoconstrictive properties.",
+                image: 'carboprost',
+                hint: "Consider cardiovascular effects of uterotonic medications."
+            },
+            {
+                question: "80. A nurse is caring for a client who is at 35 weeks of gestation and is undergoing a nonstress test that reveals a variable deceleration in the FHR. Which of the following actions should the nurse take?",
+                options: [
+                    "Give the client orange juice",
+                    "Elevate the client's legs",
+                    "Have the client change position",
+                    "Establish IV access"
+                ],
+                correct: 2,
+                rationale: "Position changes can relieve cord compression causing variable decelerations.",
+                image: 'variable_decelerations',
+                hint: "Consider interventions for variable decelerations."
+            },
+            {
+                question: "81. A nurse is caring for a client who is at 38 weeks of gestation. Which of the following actions should the nurse take prior to applying an external transducer for fetal monitoring?",
+                options: [
+                    "Determine progression of dilatation and effacement",
+                    "Perform Leopold maneuvers",
+                    "Complete a sterile speculum exam",
+                    "Prepare a Nitrazine paper test"
+                ],
+                correct: 1,
+                rationale: "Leopold maneuvers determine fetal position for optimal external monitor placement.",
+                image: 'leopold_maneuvers',
+                hint: "Consider techniques for fetal position assessment."
+            },
+            {
+                question: "82. A nurse in a prenatal clinic is assessing a group of clients. Which of the clients should the nurse see first?",
+                options: [
+                    "A client who is at 11 weeks of gestation and reports abdominal cramping",
+                    "A client who is at 15 weeks of gestation and reports tingling and numbness in right hand",
+                    "A client who is at 20 weeks of gestation and reports constipation for the past 4 days",
+                    "A client who is at 8 weeks of gestation and reports having three bloody noses in the past week"
+                ],
+                correct: 0,
+                rationale: "Abdominal cramping in first trimester requires evaluation for possible ectopic pregnancy or miscarriage.",
+                image: 'antepartum_priority',
+                hint: "Consider potentially serious first-trimester symptoms."
+            },
+            {
+                question: "83. A nurse is caring for a client who is at 32 weeks of gestation and has gonorrhea. The nurse should identify that the client is at an increased risk for which of the following complications?",
+                options: [
+                    "Excessive bleeding",
+                    "Oligohydramnios",
+                    "Premature rupture of membranes",
+                    "Proteinuria"
+                ],
+                correct: 2,
+                rationale: "Gonorrhea increases risk of PROM and preterm labor through ascending infection.",
+                image: 'gonorrhea',
+                hint: "Consider reproductive tract infection complications."
+            },
+            {
+                question: "84. A nurse is assessing four newborns. Which of the following findings should the nurse report to the provider?",
+                options: [
+                    "A newborn who is 26 hr old and has erythema toxicum on his face",
+                    "A newborn who is 32 hr old and has not passed a meconium stool",
+                    "A newborn who is 12 hr old and has pink-tinged urine",
+                    "A newborn who is 18 hr old and has an axillary temperature of 37.7° C (99.9° F)"
+                ],
+                correct: 3,
+                rationale: "Temperature of 37.7°C may indicate infection or dehydration requiring evaluation.",
+                image: 'vital_signs',
+                hint: "Consider abnormal newborn temperature ranges."
+            },
+            {
+                question: "85. A nurse is caring for a postpartum client who is receiving heparin via a continuous IV infusion for thrombophlebitis in her left calf. Which of the following actions should the nurse take?",
+                options: [
+                    "Administer aspirin for pain",
+                    "Maintain the client on bed rest",
+                    "Massage the affected leg every 12 hr",
+                    "Apply cold compresses to the affected calf"
+                ],
+                correct: 1,
+                rationale: "Bed rest prevents embolization of thrombus while anticoagulation takes effect.",
+                image: 'thrombophlebitis',
+                hint: "Consider safety measures with DVT treatment."
+            },
+            {
+                question: "86. A nurse is providing discharge teaching to a client who had a cesarean birth 3 days ago. Which of the following instructions should the nurse include?",
+                options: [
+                    "\"You can resume sexual activity in 1 week.\"",
+                    "\"You won't need to do Kegel exercises since you had a cesarean.\"",
+                    "\"You can still become pregnant if you are breastfeeding.\"",
+                    "\"You are safe to start adding sit-ups to your exercise routine in 2 weeks.\""
+                ],
+                correct: 2,
+                rationale: "Breastfeeding is not a reliable contraceptive method, and ovulation can resume while breastfeeding.",
+                image: 'cesarean_recovery',
+                hint: "Consider postpartum fertility facts."
+            },
+            {
+                question: "87. A nurse is performing a physical assessment of a newborn. Which of the following clinical findings should the nurse expect? (Select all that apply)",
+                options: [
+                    "Heart rate 154/min",
+                    "Axillary temperature 36° C (96.8° F)",
+                    "Respiratory rate 58/min",
+                    "Length 43 cm (16.9 in)",
+                    "Weight 2.6 kg (5 lb 12 oz)"
+                ],
+                correct: 0,
+                rationale: "Heart rate 120-160/min, respiratory rate 30-60/min, and weight 2.5-4 kg are normal newborn parameters.",
+                image: 'vital_signs',
+                hint: "Consider normal newborn vital signs and measurements."
+            },
+            {
+                question: "88. A nurse is performing a routine assessment on a client who is at 18 weeks of gestation. Which of the following findings should the nurse expect?",
+                options: [
+                    "Deep tendon reflexes 4+",
+                    "Fundal height 14 cm",
+                    "Urine protein 2+",
+                    "FHR 152/min"
+                ],
+                correct: 3,
+                rationale: "Fetal heart rate of 110-160/min is normal at 18 weeks gestation.",
+                image: 'prenatal_assessment',
+                hint: "Consider normal prenatal assessment findings."
+            },
+            {
+                question: "89. A nurse is reviewing the prenatal laboratory results for a client who is at 12 weeks of gestation following an initial prenatal visit. Which of the following laboratory findings should the nurse report to the provider?",
+                options: [
+                    "Hemoglobin 10 g/dL",
+                    "WBC count 10,000/mm3",
+                    "Platelets 250,000/mm3",
+                    "Fasting blood glucose 90 mg/dL"
+                ],
+                correct: 0,
+                rationale: "Hemoglobin of 10 g/dL indicates anemia requiring evaluation and treatment in pregnancy.",
+                image: 'anemia',
+                hint: "Consider normal hematological values in pregnancy."
+            },
+            {
+                question: "90. A nurse is developing a plan of care for a newborn who is to undergo phototherapy for hyperbilirubinemia. Which of the following actions should the nurse include in the plan?",
+                options: [
+                    "Feed the newborn 1 oz of water every 4 hr",
+                    "Apply lotion to the newborn's skin three times per day",
+                    "Remove all clothing from the newborn except the diaper",
+                    "Discontinue therapy if the newborn develops a rash"
+                ],
+                correct: 2,
+                rationale: "Maximizing skin exposure to phototherapy lights increases treatment effectiveness.",
+                image: 'phototherapy',
+                hint: "Consider how to optimize phototherapy effectiveness."
+            },
+            {
+                question: "91. A nurse is caring for a client who is at 15 weeks of gestation, is Rh-negative, and has just had an amniocentesis. Which of the following interventions is the nurse's priority following the procedure?",
+                options: [
+                    "Check the client's temperature",
+                    "Observe for uterine contractions",
+                    "Administer Rho(D) immune globulin",
+                    "Monitor the FHR"
+                ],
+                correct: 3,
+                rationale: "Monitoring FHR is priority after amniocentesis to detect procedure-related complications.",
+                image: 'amniocentesis',
+                hint: "Consider immediate post-procedure monitoring needs."
+            },
+            {
+                question: "92. A nurse in an antepartum clinic is assessing a client who is at 32 weeks of gestation. Which of the following findings should the nurse report to the provider?",
+                options: [
+                    "Fundal height 34 cm",
+                    "Report of decreased fetal movement",
+                    "Report of occasional ankle swelling",
+                    "BP 110/80 mm Hg"
+                ],
+                correct: 1,
+                rationale: "Decreased fetal movement requires evaluation for possible fetal compromise.",
+                image: 'fetal_movement',
+                hint: "Consider signs of potential fetal distress."
+            },
+            {
+                question: "93. A nurse is admitting a client to the labor and delivery unit when the client states, \"my water just broke\". Which of the following interventions is the nurse's priority?",
+                options: [
+                    "Perform Nitrazine testing",
+                    "Assess the fluid",
+                    "Check cervical dilation",
+                    "Begin FHR monitoring"
+                ],
+                correct: 3,
+                rationale: "FHR monitoring is priority after rupture of membranes to assess for cord compression or distress.",
+                image: 'ruptured_membranes',
+                hint: "Consider immediate risks after membrane rupture."
+            },
+            {
+                question: "94. A nurse is caring for a client who is at 36 weeks of gestation and has a positive contraction stress test. The nurse should plan to prepare the client for which of the following diagnostic tests?",
+                options: [
+                    "Biophysical profile",
+                    "Amniocentesis",
+                    "Cordocentesis",
+                    "Kleihauer-Betke test"
+                ],
+                correct: 0,
+                rationale: "A positive contraction stress test indicates need for further fetal assessment with biophysical profile.",
+                image: 'biophysical_profile',
+                hint: "Consider follow-up testing for abnormal results."
+            },
+            {
+                question: "95. A nurse is caring for a client who has hyperemesis gravidarum and is receiving IV fluid replacement. Which of the following findings should the nurse report to the provider?",
+                options: [
+                    "BUN 25 mg/dL",
+                    "Serum creatinine 0.8 mg/dL",
+                    "Urine output of 280 mL within 8 hr",
+                    "Urine negative for ketones"
+                ],
+                correct: 0,
+                rationale: "Elevated BUN indicates persistent dehydration despite IV fluid replacement.",
+                image: 'laboratory_monitoring',
+                hint: "Consider markers of dehydration resolution."
+            },
+            {
+                question: "96. A nurse is assessing a later preterm newborn. Which of the following manifestations is an indication of hypoglycemia?",
+                options: [
+                    "Hypertonia",
+                    "Increased feeding",
+                    "Hyperthermia",
+                    "Respiratory distress"
+                ],
+                correct: 3,
+                rationale: "Respiratory distress can be a sign of hypoglycemia in newborns.",
+                image: 'hypoglycemia',
+                hint: "Consider atypical signs of newborn hypoglycemia."
+            },
+            {
+                question: "97. A nurse in a provider's office is reviewing the medical record of a client who is in the first trimester of pregnancy. Which of the following findings should the nurse identify as a risk factor for the development of preeclampsia?",
+                options: [
+                    "Singleton pregnancy",
+                    "BMI of 20",
+                    "Maternal age 32 years",
+                    "Pregestational diabetes mellitus"
+                ],
+                correct: 3,
+                rationale: "Pregestational diabetes is a significant risk factor for developing preeclampsia.",
+                image: 'preeclampsia_risk',
+                hint: "Consider established preeclampsia risk factors."
+            },
+            {
+                question: "98. A nurse in an antepartum clinic is providing care for a client who is at 26 weeks of gestation. Upon reviewing the client's medical record, which of the following findings should the nurse report to the provider?",
+                options: [
+                    "1-hr glucose tolerance test",
+                    "Hematocrit",
+                    "Fundal height measurement 30cm",
+                    "Fetal heart rate (FHR)"
+                ],
+                correct: 2,
+                rationale: "Fundal height of 30cm at 26 weeks (should be approximately 26cm) may indicate polyhydramnios or other complications.",
+                image: 'fundal_height',
+                hint: "Consider expected fundal height measurements."
+            },
+            {
+                question: "99. A nurse is assessing a newborn who is 16 hr old. Which of the following findings should the nurse report to the provider?",
+                options: [
+                    "Substernal retractions",
+                    "Acrocyanosis",
+                    "Overlapping suture lines",
+                    "Head circumference 33 cm (13 in)"
+                ],
+                correct: 0,
+                rationale: "Substernal retractions indicate respiratory distress requiring immediate evaluation.",
+                image: 'respiratory_distress',
+                hint: "Consider signs of respiratory compromise in newborns."
+            },
+            {
+                question: "100. A nurse is caring for a client who is at 26 weeks of gestation and has epilepsy. The nurse enters the room and observes the client having a seizure. After turning the clients head to one side, which of the following actions should the nurse take immediately after the seizure?",
+                options: [
+                    "Monitor the FHR",
+                    "Assess uterine activity",
+                    "Administer oxygen via a non rebreather mask",
+                    "Start a bolus of IV fluids"
+                ],
+                correct: 2,
+                rationale: "Administering oxygen addresses potential maternal and fetal hypoxia post-seizure.",
+                image: 'seizure_management',
+                hint: "Consider post-seizure management priorities."
+            },
+            {
+                question: "101. A nurse is providing teaching about nonpharmacological pain management to a client who is breastfeeding and has engorgement. The nurse should recommend the application of which of the following items?",
+                options: [
+                    "Cold Cabbage leaves",
+                    "Purified lanolin cream",
+                    "A snug-fitting support bra",
+                    "Breast shells"
+                ],
+                correct: 0,
+                rationale: "Cold cabbage leaves provide comfort through anti-inflammatory properties for breast engorgement.",
+                image: 'breast_engorgement',
+                hint: "Consider traditional comfort measures for engorgement."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let selectedOption = null;
+        let score = 0;
+        let answers = Array(questions.length).fill(null);
+
+        function loadQuestion() {
+            const question = questions[currentQuestion];
+            document.getElementById('question').textContent = question.question;
+            document.getElementById('counter').textContent = `${currentQuestion + 1}/${questions.length}`;
+            
+            // Update progress bar
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            
+            // Load image
+            const imageContainer = document.getElementById('imageContainer');
+            const conceptImage = document.getElementById('conceptImage');
+            if (question.image && medicalImages[question.image]) {
+                conceptImage.src = medicalImages[question.image];
+                imageContainer.style.display = 'flex';
+            } else {
+                imageContainer.style.display = 'none';
+            }
+            
+            // Load options
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.innerHTML = `
+                    <div class="option-letter">${String.fromCharCode(65 + index)}</div>
+                    <div class="option-text">${option}</div>
+                `;
+                optionElement.onclick = () => selectOption(index);
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Reset feedback and rationale
+            document.getElementById('feedback').className = 'feedback';
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('rationale').className = 'rationale';
+            document.getElementById('hint').className = 'hint';
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            document.getElementById('nextBtn').textContent = currentQuestion === questions.length - 1 ? 'Finish ➡️' : 'Next ➡️';
+            document.getElementById('nextBtn').disabled = answers[currentQuestion] === null;
+            
+            // Reset cancel button visibility
+            document.getElementById('cancelBtn').classList.remove('show');
+            
+            // If this question was already answered, show the answer
+            if (answers[currentQuestion] !== null) {
+                selectOption(answers[currentQuestion], true);
+            }
+        }
+
+        function selectOption(index, fromMemory = false) {
+            // If we're just loading a previously selected answer, don't process it as new
+            if (fromMemory) {
+                highlightSelectedOption(index);
+                showFeedback(index);
+                return;
+            }
+            
+            // If an option is already selected, do nothing (unless we're loading from memory)
+            if (selectedOption !== null && !fromMemory) return;
+            
+            selectedOption = index;
+            answers[currentQuestion] = index;
+            
+            highlightSelectedOption(index);
+            showFeedback(index);
+            
+            // Enable next button
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function cancelSelection() {
+            // Reset the selected option
+            selectedOption = null;
+            answers[currentQuestion] = null;
+            
+            // Remove highlighting from all options
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => {
+                option.classList.remove('correct', 'incorrect', 'selected');
+            });
+            
+            // Hide feedback and rationale
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('rationale').classList.remove('show');
+            
+            // Hide the cancel button
+            document.getElementById('cancelBtn').classList.remove('show');
+            
+            // Disable next button until a new selection is made
+            document.getElementById('nextBtn').disabled = true;
+        }
+
+        function highlightSelectedOption(index) {
+            const options = document.querySelectorAll('.option');
+            const question = questions[currentQuestion];
+            
+            options.forEach((option, i) => {
+                option.classList.remove('correct', 'incorrect', 'selected');
+                
+                if (i === index) {
+                    option.classList.add('selected');
+                    
+                    if (i === question.correct) {
+                        option.classList.add('correct');
+                        if (!answers[currentQuestion]) score++;
+                        
+                        // Don't show cancel button for correct answers
+                        document.getElementById('cancelBtn').classList.remove('show');
+                    } else {
+                        option.classList.add('incorrect');
+                        // Also highlight the correct answer
+                        options[question.correct].classList.add('correct');
+                        
+                        // Show cancel button only for wrong answers
+                        document.getElementById('cancelBtn').classList.add('show');
+                    }
+                }
+            });
+        }
+
+        function showFeedback(index) {
+            const question = questions[currentQuestion];
+            const feedback = document.getElementById('feedback');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackText = document.getElementById('feedbackText');
+            const rationale = document.getElementById('rationale');
+            const rationaleText = document.getElementById('rationaleText');
+            
+            if (index === question.correct) {
+                feedback.className = 'feedback correct';
+                feedbackIcon.textContent = '✅';
+                feedbackText.textContent = 'Correct! Well done.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedbackIcon.textContent = '❌';
+                feedbackText.textContent = `Incorrect. The right answer is: ${String.fromCharCode(65 + question.correct)}`;
+            }
+            
+            feedback.style.display = 'flex';
+            rationaleText.textContent = question.rationale;
+            rationale.classList.add('show');
+        }
+
+        function showHint() {
+            const hint = document.getElementById('hint');
+            const hintText = document.getElementById('hintText');
+            const question = questions[currentQuestion];
+            
+            hintText.textContent = question.hint;
+            hint.classList.add('show');
+        }
+
+        function nextCard() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                selectedOption = null;
+                loadQuestion();
+            } else {
+                // Quiz finished - show results
+                alert(`Quiz completed! Your score: ${score}/${questions.length}`);
+                currentQuestion = 0;
+                selectedOption = null;
+                score = 0;
+                answers = Array(questions.length).fill(null);
+                loadQuestion();
+            }
+        }
+
+        function previousCard() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                selectedOption = answers[currentQuestion];
+                loadQuestion();
+            }
+        }
+
+        // Initialize the app
+        loadQuestion();
+    </script>
+</body>
+</html>
